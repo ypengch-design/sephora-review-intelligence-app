@@ -3,9 +3,9 @@ import pandas as pd
 from transformers import pipeline, AutoTokenizer, AutoModelForSequenceClassification
 
 
-# -----------------------------
+
 # Page configuration
-# -----------------------------
+
 st.set_page_config(
     page_title="Sephora Customer Review Intelligence App",
     page_icon="💄",
@@ -13,13 +13,13 @@ st.set_page_config(
 )
 
 
-# -----------------------------
+
 # Load models
-# -----------------------------
+
 @st.cache_resource
 def load_pipelines():
-    sentiment_model_path = "./sephora_sentiment_distilbert"
-    issue_model_path = "./sephora_issue_distilbert"
+    sentiment_model_path = "Yupeng03/sephora-sentiment-distilbert"
+    issue_model_path = "Yupeng03/sephora-issue-distilbert"
 
     sentiment_tokenizer = AutoTokenizer.from_pretrained(sentiment_model_path)
     sentiment_tokenizer.model_input_names = ["input_ids", "attention_mask"]
@@ -47,9 +47,9 @@ def load_pipelines():
 sentiment_pipeline, issue_pipeline = load_pipelines()
 
 
-# -----------------------------
+
 # Business suggestion function
-# -----------------------------
+
 def format_label(label):
     return label.replace("_", " ").title()
 def generate_business_suggestion(sentiment, issue_category):
@@ -98,9 +98,9 @@ def generate_business_suggestion(sentiment, issue_category):
     return "Sephora should further review this customer feedback manually."
 
 
-# -----------------------------
+
 # Prediction function
-# -----------------------------
+
 def analyze_review(review_text):
     sentiment_result = sentiment_pipeline(review_text)[0]
     issue_result = issue_pipeline(review_text)[0]
@@ -123,9 +123,9 @@ def analyze_review(review_text):
     }
 
 
-# -----------------------------
+
 # App interface
-# -----------------------------
+
 st.title("💄 Sephora Customer Review Intelligence App")
 
 st.write(
@@ -138,9 +138,9 @@ st.divider()
 tab1, tab2 = st.tabs(["Single Review Analysis", "Batch CSV Analysis"])
 
 
-# -----------------------------
+
 # Tab 1: Single review
-# -----------------------------
+
 with tab1:
     st.subheader("Single Review Analysis")
 
@@ -172,9 +172,11 @@ with tab1:
             st.info(result["business_suggestion"])
 
 
+
 # -----------------------------
 # Tab 2: Batch CSV analysis
 # -----------------------------
+
 with tab2:
     st.subheader("Batch CSV Analysis")
 
@@ -234,9 +236,9 @@ with tab2:
             st.error(f"Error reading or analyzing the file: {e}")
 
 
-# -----------------------------
+
 # Footer
-# -----------------------------
+
 st.divider()
 
 st.caption(
